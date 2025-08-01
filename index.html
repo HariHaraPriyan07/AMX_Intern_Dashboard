@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Al Mulla Exchange - Login</title>
+  <!-- External Styles -->
+  <link rel="stylesheet" href="stylesheet.css">
+  <link rel="stylesheet" href="weather-widget.css">
+</head>
+
+<body>
+  <button class="theme-toggle" id="themeToggle">🌙</button>
+  <div class="page-container">
+    <header>
+      <div class="logo-container">
+        <img src="amxLogo2.png" alt="Al Mulla Exchange Logo" class="logo">
+      </div>
+    </header>
+
+    <main>
+      <div class="content-container">
+        <div class="stepper-card">
+          <div class="stepper-header">
+            <h2 class="stepper-title">Quick Guide</h2>
+            <div class="status-badge">
+              <span>Make sure the branch adapter is running</span>
+            </div>
+          </div>
+
+          <div class="stepper">
+            <div class="step">
+              <div class="step-icon">👤</div>
+              <div class="step-content">
+                <h3 class="step-title">Enter Employee Code</h3>
+                <p class="step-description">Start by entering your unique employee code</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-icon">🪪</div>
+              <div class="step-content">
+                <h3 class="step-title">Smart Card</h3>
+                <p class="step-description">Insert your Smart Card to populate Civil ID</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-icon">🔐</div>
+              <div class="step-content">
+                <h3 class="step-title">OTP Verification</h3>
+                <p class="step-description">Request OTP via SMS or generate from app</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-icon">✅</div>
+              <div class="step-content">
+                <h3 class="step-title">Complete Login</h3>
+                <p class="step-description">Enter OTP and submit to access your account</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="qr-section">
+            <h3 class="qr-title">Scan QR Code to update your SLA OTP App</h3>
+            <div class="qr-container">
+              <img src="qr.jpeg.png" alt="QR Code" class="qr-code">
+            </div>
+          </div>
+        </div>
+
+        <div class="login-container">
+          <div class="login-card">
+            <div class="login-header">
+              <h1 class="login-title">Login</h1>
+            </div>
+
+            <div class="auth-tabs">
+              <div class="auth-tab active">Smart Card</div>
+              <div class="auth-tab">Smart Card Not Available</div>
+            </div>
+
+            <form id="loginForm">
+              <div class="form-row-compact">
+                <div class="form-group-small">
+                  <label class="form-label" for="ec-number">EC Number</label>
+                  <input type="text" id="ec-number" class="form-control" required pattern="[0-9]{6}">
+                </div>
+
+                <div class="form-group-small">
+                  <label class="form-label" for="smart-card">Civil ID Number</label>
+                  <input type="text" id="smart-card" class="form-control" required pattern="[0-9]{12}"
+                    title="Please enter a valid 12-digit Civil ID number" readonly>
+                </div>
+              </div>
+
+              <div id="partnerFields" style="display: none;">
+                <div class="form-row-compact">
+                  <div class="form-group-small">
+                    <label class="form-label" for="partner-civil-id">Partner's Civil ID</label>
+                    <input type="text" id="partner-civil-id" class="form-control" pattern="[0-9]{12}"
+                      title="Please enter a valid 12-digit Civil ID number" readonly>
+                  </div>
+                </div>
+              </div>
+
+              <div class="otp-section">
+                <button type="button" class="otp-button" id="send-otp">
+                  Send OTP
+                </button>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="security-code">Security Code</label>
+                  <input type="text" id="security-code" class="form-control" required readonly>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="otp">OTP</label>
+                  <input type="text" id="otp" class="form-control" required>
+                </div>
+              </div>
+
+              <div id="partnerOtpFields" style="display: none;">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="partner-security-code">Partner Security Code</label>
+                    <input type="text" id="partner-security-code" class="form-control" readonly>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="partner-otp">Partner OTP</label>
+                    <input type="text" id="partner-otp" class="form-control">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary">Cancel</button>
+                <button type="submit" class="btn btn-primary">Submit</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <!-- External Scripts -->
+  <script src="script.js" defer></script>
+  <script src="weather-widget.js" defer></script>
+</body>
+
+</html>
